@@ -24,12 +24,23 @@ nav button{border:none;background:none;padding:10px 18px}
 #result{white-space:pre-line}
 @media(max-height:650px){section{margin:5px}h1{margin-bottom:8px;font-size:30px}img{width:18vh}strong{font-size:20px}b{margin:3px;padding:4px}#pauseScreen{gap:5px}h2{margin:0}#sound{font-size:11px;padding:5px}#records{margin:0}nav button{padding:6px 12px}}
 @media(max-height:400px){#menu h1{display:none}#menu>span#records{display:block}#rules{margin:3px}}
-</style><link rel="apple-touch-icon" href="./icon180.png">  <script type="module" crossorigin src="./assets/index-C7rIpooi.js"></script>
+
+#map{position:fixed;inset:0;background:radial-gradient(ellipse at top,#39235e,#070924 80%);z-index:5;overflow:auto;touch-action:pan-y;padding:3vh 8px}
+#map *{touch-action:pan-y}
+#route{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:600px;margin:18px auto}
+#route button{white-space:pre-line;font-size:clamp(13px,3vw,18px);line-height:1.7;padding:2vh 3px;background:linear-gradient(135deg,#352973,#141436)}
+button:disabled{opacity:.5;cursor:default}
+#pauseScreen{gap:8px;justify-content:safe center;touch-action:pan-y}
+#pauseScreen *{touch-action:pan-y}
+#pauseScreen button{padding:10px 16px}
+@media(max-height:520px){#route{grid-template-columns:repeat(3,1fr)}#pauseScreen{font-size:13px}#pauseScreen button{padding:6px 12px}}
+</style><link rel="apple-touch-icon" href="./icon180.png">  <script type="module" crossorigin src="./assets/index-BSjKav9J.js"></script>
 <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head><body>
 <div id="menu"><h1><small>GALACTIC</small>SPACE BLASTER</h1><nav><button id="adventure" aria-pressed="true">Adventure</button><button id="challenge" aria-pressed="false">Challenge</button></nav><div id="rules"></div><section>
 <button class="pilot" id="asser"><img src="./jet.svg"><strong>Asser</strong><em>Neon Warrior</em><b>▶ Play</b></button>
 <button class="pilot" id="elena"><img src="./bun.svg"><strong>Elena</strong><em>Rainbow Explorer</em><b>▶ Play</b></button></section><span id="records"></span></div>
 <div id="hud" hidden><span id="score"></span><button id="switch"></button><button id="pause" aria-label="Pause">Ⅱ</button></div><div id="hint"></div>
-<div id="pauseScreen" hidden><h2></h2><div id="result"></div><button id="resume">▶ Resume</button><button id="home">⌂ Choose pilot</button></div><button id="sound">♫ On</button></body></html>
+<div id="pauseScreen" hidden><h2></h2><div id="result"></div><button id="resume">▶ Resume</button><button id="atlas">🪐 World map</button><button id="redeem"></button><button id="home">⌂ Choose pilot</button></div><div id="map" hidden><h2>World map</h2><div id="mapTitle"></div><div id="route"></div><p>Defeat each boss to unlock the next world.<br>Choose an open world to start a fresh run.</p><button id="back">Back</button></div><button id="sound">♫ On</button></body></html>
+
 
 
