@@ -8,8 +8,8 @@
   <title>Galactic Space Blaster</title>
   <link rel="icon" type="image/png" href="./icon192.png">
   <link rel="apple-touch-icon" href="./icon180.png">
-  <script type="module" crossorigin src="./assets/index-3P7mSCYE.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CTZ_ZzJm.css">
+  <script type="module" crossorigin src="./assets/index-3el2CShv.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BTj6Xk6f.css">
 <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
 <body>
   <div id="menu" class="overlay">
@@ -210,6 +210,12 @@
     </div>
   </div>
 
+  <dialog id="reconnect" aria-labelledby="retryTitle">
+    <h2 id="retryTitle">Reconnecting…</h2>
+    <p>The game is paused. Keep both screens open and check your internet connection.</p>
+    <p>Once both pilots are back, the host can continue.</p>
+    <button id="leaveRun">Leave game</button>
+  </dialog>
   <dialog id="guide" aria-labelledby="guideTitle">
     <header><div><small>FLIGHT MANUAL</small><h2 id="guideTitle">Item guide</h2></div><button id="closeGuide" aria-label="Close item guide">✕</button></header>
     <p>Fly through a ring to collect it. In co-op, either pilot can pick it up for the team.</p>
