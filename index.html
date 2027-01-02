@@ -8,8 +8,8 @@
   <title>Galactic Space Blaster</title>
   <link rel="icon" type="image/png" href="./icon192.png">
   <link rel="apple-touch-icon" href="./icon180.png">
-  <script type="module" crossorigin src="./assets/index-BhZD7dtg.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DWGib_hv.css">
+  <script type="module" crossorigin src="./assets/index-DtfXjEUE.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CBdQXSOK.css">
 <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
 <body>
   <div id="menu" class="overlay">
@@ -22,7 +22,7 @@
     </nav>
     <div class="setup">
       <label>Player name
-        <input id="profile" maxlength="16" placeholder="Player 1" aria-label="Player name" autocomplete="off" list="profiles">
+        <input id="profile" maxlength="16" placeholder="Enter your name…" aria-label="Player name" autocomplete="off" list="profiles" required>
       </label>
       <label>Difficulty
         <select id="difficulty" aria-label="Difficulty">
@@ -118,14 +118,14 @@
           <select id="arena" aria-label="Starting level"></select>
         </label>
         <div class="setup">
-          <input id="first" maxlength="16" placeholder="Player 1 name" aria-label="Player one name">
+          <input id="first" maxlength="16" placeholder="Player 1 name (required)" aria-label="Player one name" required>
           <select id="firstShip" aria-label="Player one ship">
             <option>Jet</option>
             <option>Bunny</option>
           </select>
         </div>
         <div class="setup">
-          <input id="second" maxlength="16" placeholder="Player 2 name" aria-label="Player two name">
+          <input id="second" maxlength="16" placeholder="Player 2 name (required)" aria-label="Player two name" required>
           <select id="secondShip" aria-label="Player two ship">
             <option>Bunny</option>
             <option>Jet</option>
