@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs>
+  <linearGradient id="tHull" x2="0" y2="1"><stop offset="0" stop-color="#f2e6ff"/><stop offset=".5" stop-color="#a875ff"/><stop offset="1" stop-color="#532ea6"/></linearGradient>
+  <linearGradient id="tGold" x2="0" y2="1"><stop offset="0" stop-color="#fff4b8"/><stop offset=".55" stop-color="#ffcf5c"/><stop offset="1" stop-color="#cf7d1b"/></linearGradient>
+  <linearGradient id="tGlass" x2="0" y2="1"><stop offset="0" stop-color="#a8ffff"/><stop offset=".5" stop-color="#3daeff"/><stop offset="1" stop-color="#1c1854"/></linearGradient>
+  <g id="tPod">
+    <path fill="#76f8ff" d="M44 176 58 230 72 176Z"/>
+    <path fill="url(#tHull)" d="M108 92 22 108 16 172 48 190 92 182 110 156Z"/>
+    <rect x="36" y="76" width="38" height="106" rx="14" fill="url(#tGold)"/>
+    <circle cx="55" cy="118" r="9" fill="#6efcff"/>
+    <path stroke="#fff2b8" stroke-width="4" d="M44 152h22"/>
+  </g>
+</defs>
+<g stroke="#1b1240" stroke-width="5" stroke-linejoin="round">
+  <path fill="#76f8ff" d="M102 186 128 244 154 186Z"/>
+  <use href="#tPod"/>
+  <use href="#tPod" transform="translate(256 0) scale(-1 1)"/>
+  <path fill="url(#tHull)" d="M128 18 176 92 168 194 128 212 88 194 80 92Z"/>
+  <path fill="url(#tGold)" d="M128 18 148 64 128 54 108 64Z"/>
+  <path fill="url(#tGlass)" d="M128 66Q158 92 152 132L128 144 104 132Q98 92 128 66Z"/>
+  <path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" d="M124 88 118 114M104 166h48"/>
+</g>
+</svg>

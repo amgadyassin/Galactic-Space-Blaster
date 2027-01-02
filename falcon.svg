@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs>
+ <linearGradient id="metal" x2="0" y2="1"><stop stop-color="white"/><stop offset=".51" stop-color="#ff9740"/><stop offset="1" stop-color="#d02e47"/></linearGradient>
+ <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#83ffff"/><stop offset=".52" stop-color="#208cdc"/><stop offset="1" stop-color="#201256"/></linearGradient>
+ <g id="fin"><path d="M70 155 89 235 105 155" fill="#85ffff"/><path fill="url(#metal)" d="M123 100 12 44 37 137 12 127 55 191 112 177Z"/><path fill="#302b68" d="M35 88 101 133 74 149 50 132Z"/><path stroke="#ff9740" d="M73 161 95 141"/><circle cx="87" cy="151" r="7" fill="white"/></g>
+</defs>
+<g stroke="#17163f" stroke-width="5" stroke-linejoin="round">
+ <path fill="#ff9740" d="M104 176 128 250 152 176Z"/>
+ <use href="#fin"/><use href="#fin" transform="translate(256 0) scale(-1 1)"/>
+ <path fill="url(#metal)" d="M128 10 173 129 158 201 128 180 98 201 83 129Z"/>
+ <path fill="url(#glass)" d="M128 54Q155 85 150 128L128 139 106 128Q101 85 128 54Z"/>
+ <path fill="none" stroke="#fff" stroke-linecap="round" d="M126 77 118 105M111 158 128 168 145 158"/>
+</g></svg>

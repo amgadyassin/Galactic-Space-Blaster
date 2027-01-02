@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#080929">
-  <meta name="description" content="Galactic Space Blaster — 20-world arcade space shooter with boss battles, upgrades, local and online co-op, and races.">
+  <meta name="description" content="Galactic Space Blaster — 30-world arcade space shooter with boss battles, 10 unlockable ships, global leaderboard, upgrades, local and online co-op, and races.">
   <title>Galactic Space Blaster</title>
   <link rel="icon" type="image/png" href="./icon192.png">
   <link rel="apple-touch-icon" href="./icon180.png">
-  <script type="module" crossorigin src="./assets/index-D7OJNtqF.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CaHW1_0V.css">
+  <script type="module" crossorigin src="./assets/index-BFQWfbyB.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C2GiIDrM.css">
 <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
 <body>
   <div id="menu" class="overlay">
@@ -33,8 +33,12 @@
       </label>
     </div>
     <datalist id="profiles"></datalist>
+    <div class="quick-toggles">
+      <button id="fireModeBtn" type="button" aria-pressed="true">🔫 Auto-fire</button>
+      <button id="vibeBtn" type="button" aria-pressed="true">📳 Vibe: On</button>
+    </div>
     <div id="rules"></div>
-    <div class="caption">CHOOSE YOUR SHIP</div>
+    <button id="fleetBtn">🚀 Ship collection</button>
     <section class="ships">
       <button class="pilot" id="jet">
         <img src="./jet.svg" alt="Jet starfighter">
@@ -85,6 +89,7 @@
   </div>
 
   <div id="bossBanner" hidden></div>
+  <div id="levelBanner" hidden aria-live="polite"></div>
   <div id="damageVignette"></div>
   <div id="hint"></div>
 
@@ -158,6 +163,10 @@
         <label>Music <input id="musicVol" type="range" min="0" max="100" value="42" aria-label="Music volume"></label>
         <label>SFX <input id="sfxVol" type="range" min="0" max="100" value="75" aria-label="Sound effects volume"></label>
         <label>Voice <input id="voiceVol" type="range" min="0" max="100" value="0" aria-label="Voice announcer volume"></label>
+        <div class="quick-toggles pause-toggles">
+          <button id="pauseFireBtn" type="button" aria-pressed="true">🔫 Auto-fire</button>
+          <button id="pauseVibeBtn" type="button" aria-pressed="true">📳 Vibe: On</button>
+        </div>
       </div>
       <div class="modal-buttons">
         <button id="resume">▶ Resume</button>
@@ -177,7 +186,7 @@
   </div>
 
   <div id="map" class="overlay" hidden>
-    <h2>World Map · 20 Worlds</h2>
+    <h2>World Map · 30 Worlds</h2>
     <div id="mapTitle"></div>
     <div id="route"></div>
     <p class="lobby-sub">Defeat each boss to unlock the next world. Earn up to 3 stars per level for mastery!</p>
@@ -193,7 +202,11 @@
 
   <div id="ranks" class="overlay" hidden>
     <div class="modal-card">
-      <h2>🏆 Device leaderboard</h2>
+      <h2>🏆 Global Leaderboard</h2>
+      <div class="rank-tabs" role="group" aria-label="Leaderboard scope">
+        <button id="rankGlobal" aria-pressed="true">🌍 All Devices</button>
+        <button id="rankLocal" aria-pressed="false">📱 This Device</button>
+      </div>
       <div class="rank-controls">
         <select id="rankMode" aria-label="Leaderboard mode">
           <option value="adventure">Adventure</option>
@@ -205,12 +218,19 @@
           <option selected>Normal</option>
           <option>Hard</option>
         </select>
+        <button id="rankRefresh" type="button" aria-label="Refresh leaderboard" title="Refresh scores">↻</button>
       </div>
+      <div id="rankStatus" class="lobby-sub"></div>
       <div id="rankList" class="rank-list"></div>
       <button id="closeRanks">← Back</button>
     </div>
   </div>
 
+  <dialog id="fleet" aria-labelledby="fleetTitle">
+    <header><h2 id="fleetTitle">Ship collection</h2><button id="closeFleet" aria-label="Close collection">✕</button></header>
+    <p id="fleetProgress"></p>
+    <div id="fleetGrid"></div>
+  </dialog>
   <dialog id="reconnect" aria-labelledby="retryTitle">
     <h2 id="retryTitle">Reconnecting…</h2>
     <p>The game is paused. Check your internet connection. If a pilot closed the game, reopen it on the same device and tap Rejoin co-op.</p>

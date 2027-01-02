@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs>
+  <linearGradient id="pFire" x2="0" y2="1"><stop offset="0" stop-color="#fff4b3"/><stop offset=".42" stop-color="#ff9933"/><stop offset="1" stop-color="#d62849"/></linearGradient>
+  <linearGradient id="pWing" x2="1" y2="1"><stop offset="0" stop-color="#ffdc68"/><stop offset=".55" stop-color="#ff4f5e"/><stop offset="1" stop-color="#7d154a"/></linearGradient>
+  <linearGradient id="pGlass" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#ffe57f"/><stop offset="1" stop-color="#ff5e3a"/></linearGradient>
+  <g id="pFeathers">
+    <path fill="#ffdc68" d="M74 160 88 232 104 160Z"/>
+    <path fill="url(#pWing)" d="M122 106 10 46 32 102 8 116 42 154 24 168 72 188 114 166Z"/>
+    <path fill="#fff0a6" d="M36 74 98 118 68 128Z"/>
+    <path fill="#ff9e3d" d="M50 132 104 148 76 168Z"/>
+  </g>
+</defs>
+<g stroke="#3b0c24" stroke-width="5" stroke-linejoin="round">
+  <path fill="#ffdc68" d="M104 176 128 250 152 176Z"/>
+  <use href="#pFeathers"/>
+  <use href="#pFeathers" transform="translate(256 0) scale(-1 1)"/>
+  <path fill="url(#pFire)" d="M128 8 164 114 152 198 128 178 104 198 92 114Z"/>
+  <path fill="#ffdc68" d="M128 8 144 58 128 46 112 58Z"/>
+  <path fill="url(#pGlass)" d="M128 56Q150 84 146 122L128 134 110 122Q106 84 128 56Z"/>
+  <path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" d="M125 76 118 100"/>
+</g>
+</svg>

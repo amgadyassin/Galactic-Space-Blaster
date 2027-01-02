@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs>
+  <linearGradient id="vBody" x2="0" y2="1"><stop offset="0" stop-color="#eafff5"/><stop offset=".48" stop-color="#38f59d"/><stop offset="1" stop-color="#0a8a63"/></linearGradient>
+  <linearGradient id="vGlass" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#62f7ff"/><stop offset="1" stop-color="#13386b"/></linearGradient>
+  <g id="vWing">
+    <path fill="#1ef5b0" d="M68 164 82 232 96 164Z"/>
+    <path fill="url(#vBody)" d="M114 96 58 28 38 118 14 148 56 186 108 162Z"/>
+    <path fill="#0d4a44" d="M56 58 76 130 46 144Z"/>
+    <path stroke="#a8ffda" stroke-width="4" d="M56 154 88 128"/>
+  </g>
+</defs>
+<g stroke="#0c262b" stroke-width="5" stroke-linejoin="round">
+  <path fill="#5dffbe" d="M110 184 128 248 146 184Z"/>
+  <use href="#vWing"/>
+  <use href="#vWing" transform="translate(256 0) scale(-1 1)"/>
+  <path fill="url(#vBody)" d="M128 12 162 126 146 196 128 178 110 196 94 126Z"/>
+  <path fill="url(#vGlass)" d="M128 54Q148 86 144 126L128 136 112 126Q108 86 128 54Z"/>
+  <path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" d="M125 76 119 102"/>
+</g>
+</svg>
