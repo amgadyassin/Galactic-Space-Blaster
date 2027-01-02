@@ -8,8 +8,8 @@
   <title>Galactic Space Blaster</title>
   <link rel="icon" type="image/png" href="./icon192.png">
   <link rel="apple-touch-icon" href="./icon180.png">
-  <script type="module" crossorigin src="./assets/index-DtfXjEUE.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CBdQXSOK.css">
+  <script type="module" crossorigin src="./assets/index-ztRriN43.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cr5O5g4-.css">
 <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
 <body>
   <div id="menu" class="overlay">
@@ -57,7 +57,7 @@
     </section>
     <button id="continueRun" hidden></button>
     <div class="menu-actions">
-      <button id="duel">🎮 2 Players</button>
+      <button id="duel">🎮 Multiplayer (2–4P)</button>
       <button id="shopBtn">🛠️ Hangar</button>
       <button id="guideMenu">📖 Items</button>
       <button id="ranksBtn">🏆 Ranks</button>
@@ -65,7 +65,7 @@
     <span id="records"></span>
   </div>
 
-  <div id="crew" hidden><span>P1</span><span>P2</span></div>
+  <div id="crew" hidden></div>
 
   <div id="hud" hidden>
     <div id="hudLeft">
@@ -94,18 +94,27 @@
   <div id="hint"></div>
 
   <div id="lobby" class="overlay" hidden>
-    <h2>Two Players</h2>
-    <p class="lobby-sub">Share a screen, join an online team or race a friend.</p>
+    <h2>Multiplayer (2–4 Players)</h2>
+    <p class="lobby-sub">Share a screen, join an online squad (2–4 players), or race a friend.</p>
     <div id="choices">
       <div class="lobby-card">
         <h3>Flight setup</h3>
         <div class="lobby-row">
+          <label>Players
+            <select id="playerCount" aria-label="Number of players">
+              <option value="2" selected>2 Players</option>
+              <option value="3">3 Players</option>
+              <option value="4">4 Players</option>
+            </select>
+          </label>
           <label>Team mode
             <select id="teamMode" aria-label="Team mode">
               <option>Adventure</option>
               <option>Challenge</option><option>Endless</option>
             </select>
           </label>
+        </div>
+        <div class="lobby-row">
           <label>Difficulty
             <select id="raceDifficulty" aria-label="Difficulty">
               <option>Easy</option>
@@ -113,10 +122,10 @@
               <option>Hard</option>
             </select>
           </label>
+          <label>Starting level
+            <select id="arena" aria-label="Starting level"></select>
+          </label>
         </div>
-        <label>Starting level
-          <select id="arena" aria-label="Starting level"></select>
-        </label>
         <div class="setup">
           <input id="first" maxlength="16" placeholder="Player 1 name (required)" aria-label="Player one name" required>
           <select id="firstShip" aria-label="Player one ship">
@@ -131,13 +140,27 @@
             <option>Jet</option>
           </select>
         </div>
+        <div class="setup" id="slot3" hidden>
+          <input id="third" maxlength="16" placeholder="Player 3 name (required)" aria-label="Player three name">
+          <select id="thirdShip" aria-label="Player three ship">
+            <option>Jet</option>
+            <option>Bunny</option>
+          </select>
+        </div>
+        <div class="setup" id="slot4" hidden>
+          <input id="fourth" maxlength="16" placeholder="Player 4 name (required)" aria-label="Player four name">
+          <select id="fourthShip" aria-label="Player four ship">
+            <option>Bunny</option>
+            <option>Jet</option>
+          </select>
+        </div>
         <button id="local">▶ Play on one device</button>
-        <p>P1 drags left or uses WASD · P2 drags right or uses Arrow keys. Share hearts, power-ups, and points!</p>
+        <p id="localControlsHint">P1: WASD / left touch · P2: Arrows / right touch. Separate hearts — revive by clearing levels or grabbing ❤️!</p>
       </div>
 
       <div class="lobby-card">
         <h3>Online play</h3>
-        <p>Use the first player’s name and ship on each device. Co-op shares nicknames, hearts and points. The host sets the mode, level and difficulty.</p>
+        <p>Use Player 1’s name and ship on each device. Co-op supports 2–4 players with separate hearts and shared pause/resume. The host picks mode, level and difficulty.</p>
         <button id="hostTeam">Create co-op room</button><button id="host">Create 60s race</button>
         <span class="lobby-or">— or enter a friend's code —</span>
         <div class="lobby-row">
@@ -148,6 +171,8 @@
     </div>
     <div id="roomBox" hidden>
       <div id="room"></div>
+      <div id="roomRoster" class="room-roster"></div>
+      <button id="startOnlineTeam" type="button" hidden>▶ Start now</button>
       <button id="copyCode" type="button">📋 Copy invite link</button>
     </div>
     <p id="network" role="status"></p>
